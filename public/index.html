@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <h1>Hierarchy Cycle Analyzer</h1>
+            <p class="subtitle">Enter parent-child edges to analyze structures, compute depth, and detect cycles.</p>
+        </header>
+
+        <main class="app-main">
+            <!-- Input Area -->
+            <section class="card input-card">
+                <div class="card-header">
+                    <h2>Input Graph Data</h2>
+                    <span class="header-action" id="reset-input">Reset Example</span>
+                </div>
+                <div class="input-group">
+                    <label for="node-data-input">List of Edges (JSON Array of strings)</label>
+                    <textarea id="node-data-input" placeholder='["A->B", "A->C", "B->D"]'></textarea>
+                </div>
+                <button id="submit-btn" class="btn-primary">
+                    <span class="btn-text">Analyze Structure</span>
+                    <span class="btn-loader hidden"></span>
+                </button>
+                <div id="error-message" class="error-box hidden"></div>
+            </section>
+
+            <!-- Results Section -->
+            <section id="results-section" class="results-container hidden">
+                <!-- User Metadata -->
+                <div class="metadata-bar">
+                    <div class="meta-item">
+                        <span class="meta-label">User ID</span>
+                        <span class="meta-val" id="meta-user-id">-</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Roll Number</span>
+                        <span class="meta-val" id="meta-roll-number">-</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Email ID</span>
+                        <span class="meta-val" id="meta-email">-</span>
+                    </div>
+                </div>
+
+                <!-- Stats Grid -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">🌲</div>
+                        <div class="stat-details">
+                            <span class="stat-val" id="stat-trees">0</span>
+                            <span class="stat-label">Valid Trees</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🔄</div>
+                        <div class="stat-details">
+                            <span class="stat-val" id="stat-cycles">0</span>
+                            <span class="stat-label">Cycles Detected</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">👑</div>
+                        <div class="stat-details">
+                            <span class="stat-val" id="stat-largest">None</span>
+                            <span class="stat-label">Largest Tree Root</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Main Results Panel -->
+                <div class="results-grid">
+                    <!-- Tree Visualization -->
+                    <div class="card viz-card">
+                        <div class="card-header">
+                            <h2>Hierarchical Trees &amp; Cycles</h2>
+                        </div>
+                        <div id="hierarchies-list" class="hierarchies-list">
+                            <!-- Dynamically populated -->
+                        </div>
+                    </div>
+
+                    <!-- Edge Details (Duplicates & Invalid) -->
+                    <div class="details-panel">
+                        <!-- Invalid Entries -->
+                        <div class="card detail-card">
+                            <div class="card-header">
+                                <h2>Invalid Entries</h2>
+                                <span class="badge badge-error" id="invalid-count">0</span>
+                            </div>
+                            <div class="tags-container" id="invalid-list">
+                                <!-- Dynamically populated -->
+                            </div>
+                        </div>
+
+                        <!-- Duplicate Edges -->
+                        <div class="card detail-card">
+                            <div class="card-header">
+                                <h2>Duplicate Edges</h2>
+                                <span class="badge badge-warning" id="duplicate-count">0</span>
+                            </div>
+                            <div class="tags-container" id="duplicate-list">
+                                <!-- Dynamically populated -->
+                            </div>
+                        </div>
+
+                        <!-- Raw JSON Response -->
+                        <div class="card raw-card">
+                            <div class="card-header">
+                                <h2>Raw JSON Response</h2>
+                                <span class="copy-btn" id="copy-json">Copy</span>
+                            </div>
+                            <pre class="json-pre"><code id="raw-json">{}</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="app-footer">
+            <p>Chitkara Full Stack Engineering Challenge &bull; Built with Express &amp; Vanilla JS</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
